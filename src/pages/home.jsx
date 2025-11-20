@@ -1,10 +1,25 @@
-import React from 'react';
+import React from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 
-const home = () => {
-    return(
-        <>
-            <h1>Home Page</h1>
-        </>
-    )
-}
-export default home;
+const Home = () => {
+  const navigate = useNavigate();
+  const logout = () => {
+    alert("Logout Successful");
+    console.log("User logged out");
+    localStorage.setItem("authToken", "");
+    localStorage.setItem("user", "");
+    setTimeout(() => navigate("/"), 1000);
+  };
+  return (
+    <div>
+      <h1 className="text-3xl font-bold underline">Home Page</h1>
+      <button
+        className="w-full bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mt-6 font-medium transition-colors disabled:bg-gray-400"
+        onClick={logout}
+      >
+        logout
+      </button>
+    </div>
+  );
+};
+export default Home;
